@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFBF2" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>관리자 · 스윙 키링 공구</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFD866'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8E%B7%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="page-admin">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="공구 페이지로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+        </span>
+        <span class="brand-text">SWING KEYRING <small>공구 관리자</small></span>
+      </a>
+      <a class="admin-link" href="index.html" target="_blank" rel="noopener">공구 페이지 ↗</a>
+    </header>
+
+    <div id="previewBadge" class="preview-badge" hidden>미리보기 모드 · 이 브라우저에만 저장돼요</div>
+
+    <main class="container admin-container">
+      <div id="loadError" class="load-error" hidden>
+        <strong>불러오지 못했어요.</strong>
+        <span id="loadErrorText"></span>
+        <button type="button" class="btn btn-ghost btn-small" id="retryLoadBtn">다시 시도</button>
+      </div>
+
+      <!-- 로그인 -->
+      <section class="login-gate card" id="loginView" aria-labelledby="loginTitle">
+        <div class="lock-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        </div>
+        <h1 id="loginTitle">관리자 로그인</h1>
+        <p class="login-desc">운영자 비밀번호를 입력하면 신청 내역과 공구 설정을 관리할 수 있어요.</p>
+        <form id="loginForm" novalidate>
+          <div class="field" data-field="password">
+            <label for="passwordInput">관리자 비밀번호</label>
+            <input type="password" id="passwordInput" autocomplete="current-password" placeholder="비밀번호 입력" />
+            <p class="field-error" id="passwordError" hidden></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">로그인</button>
+        </form>
+        <p class="login-hint" id="loginHint" hidden>미리보기 모드에서는 아무 비밀번호나 넣으면 열려요. 바뀐 내용은 이 브라우저에만 저장돼요.</p>
+      </section>
+
+      <!-- 대시보드 -->
+      <section id="adminView" hidden>
+        <div class="admin-head">
+          <div>
+            <p class="eyebrow">공구 운영</p>
+            <h1 id="adminTitle">신청 내역 관리</h1>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="refreshBtn">새로고침</button>
+            <button type="button" class="btn btn-ghost btn-small" id="logoutBtn">로그아웃</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
+          <button type="button" class="admin-tab is-active" id="adminTabOrders" role="tab" aria-selected="true" aria-controls="ordersPanel">주문 관리</button>
+          <button type="button" class="admin-tab" id="adminTabSettings" role="tab" aria-selected="false" aria-controls="settingsPanel" tabindex="-1">공구 설정</button>
+        </div>
+
+        <!-- 주문 관리 -->
+        <div id="ordersPanel" role="tabpanel" aria-labelledby="adminTabOrders">
+          <section class="kpi-grid" aria-label="신청 요약">
+            <div class="kpi-card kpi-wide kpi-qty is-leaf">
+              <span class="kpi-label">총 제작/필요 수량 (발주 수량)</span>
+              <strong id="kpiTotalQty">총 0<small>개</small></strong>
+              <span class="kpi-sub" id="kpiTotalQtySub">결제 0개 · 2+1 증정 0개</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">총 신청 건수</span>
+              <strong id="kpiOrderCount">0<small>건</small></strong>
+              <span class="kpi-sub" id="kpiOrderCountSub">취소 제외</span>
+            </div>
+            <div class="kpi-card is-butter">
+              <span class="kpi-label">총 예상 매출</span>
+              <strong id="kpiRevenue">0원</strong>
+              <span class="kpi-sub" id="kpiRevenueSub">입금 완료 + 입금 대기</span>
+            </div>
+            <div class="kpi-card is-leaf">
+              <span class="kpi-label">입금 완료</span>
+              <strong id="kpiPaid">0<small>건</small></strong>
+              <span class="kpi-sub" id="kpiPaidSub">0원</span>
+            </div>
+            <div class="kpi-card is-sky">
+              <span class="kpi-label">입금 대기</span>
+              <strong id="kpiPending">0<small>건</small></strong>
+              <span class="kpi-sub" id="kpiPendingSub">0원</span>
+            </div>
+          </section>
+
+          <div class="toolbar">
+            <div class="filter-chips" id="filterChips" role="group" aria-label="상태별 필터">
+              <button type="button" class="chip is-active" data-filter="all">전체 <span class="chip-count" id="countAll">0</span></button>
+              <button type="button" class="chip" data-filter="pending">입금 대기 <span class="chip-count" id="countPending">0</span></button>
+              <button type="button" class="chip" data-filter="paid">입금 확인 <span class="chip-count" id="countPaid">0</span></button>
+              <button type="button" class="chip" data-filter="delivered">수령 완료 <span class="chip-count" id="countDelivered">0</span></button>
+              <button type="button" class="chip" data-filter="canceled">취소 <span class="chip-count" id="countCanceled">0</span></button>
+            </div>
+            <div class="toolbar-row">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input id="searchInput" type="search" placeholder="닉네임 · 신청번호 · 연락처 검색" autocomplete="off" aria-label="신청 내역 검색" />
+              </div>
+              <button type="button" class="btn btn-ghost btn-small csv-btn" id="csvBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+                CSV 다운로드
+              </button>
+            </div>
+          </div>
+
+          <p class="list-summary" id="listSummary"></p>
+          <div class="orders-list" id="ordersList" aria-live="polite"></div>
+        </div>
+
+        <!-- 공구 설정 -->
+        <div id="settingsPanel" role="tabpanel" aria-labelledby="adminTabSettings" hidden>
+          <form id="settingsForm" class="card settings-form" novalidate>
+            <div class="settings-head">
+              <h2>공구 설정</h2>
+              <p>여기서 바꾼 내용은 공구 신청 페이지에 바로 반영돼요.</p>
+            </div>
+
+            <div class="settings-group">
+              <h3>기본 정보</h3>
+              <div class="field">
+                <label for="sTitle">공구 제목</label>
+                <input type="text" id="sTitle" maxlength="80" placeholder="공구 제목" />
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>가격 · 2+1 · 배송비</h3>
+              <label class="switch-row" for="sPromo">
+                <input type="checkbox" id="sPromo" />
+                <span class="switch-ui" aria-hidden="true"></span>
+                <span class="switch-text">
+                  <strong id="sPromoLabel">2+1 적용</strong>
+                  <small id="sPromoDesc">3개 신청마다 1개 무료 (결제 2개 + 증정 1개)</small>
+                </span>
+              </label>
+              <div class="settings-grid">
+                <div class="field">
+                  <label for="sPrice">키링 가격 (원)</label>
+                  <input type="number" id="sPrice" min="0" step="100" inputmode="numeric" placeholder="6300" />
+                </div>
+                <div class="field">
+                  <label for="sShippingFee">기본 배송비 (원)</label>
+                  <input type="number" id="sShippingFee" min="0" step="100" inputmode="numeric" placeholder="3000" />
+                </div>
+                <div class="field">
+                  <label for="sFreeThreshold">무료배송 기준 금액 (원)</label>
+                  <input type="number" id="sFreeThreshold" min="0" step="1000" inputmode="numeric" placeholder="70000" />
+                </div>
+                <div class="field">
+                  <label for="sMaxPerPerson">1인 최대 수량 (개)</label>
+                  <input type="number" id="sMaxPerPerson" min="1" max="100" step="1" inputmode="numeric" placeholder="20" />
+                </div>
+                <div class="field">
+                  <label for="sMinQty">최소 수량 (개)</label>
+                  <input type="number" id="sMinQty" min="0" step="1" inputmode="numeric" placeholder="30" />
+                </div>
+                <div class="field">
+                  <label for="sDeadline">신청 마감 일시 <span class="opt">한국 시간</span></label>
+                  <input type="datetime-local" id="sDeadline" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>수령 · 공지</h3>
+              <div class="field">
+                <label for="sPickupInfo">선릉 타임빠 안내</label>
+                <input type="text" id="sPickupInfo" maxlength="120" placeholder="예: 선릉 타임빠 · 서울 다른지역 직접 수령 (시간은 마감 후 공지)" />
+              </div>
+              <div class="field">
+                <label for="sNotice">공구 공지 (선택)</label>
+                <textarea id="sNotice" rows="3" maxlength="500" placeholder="신청 페이지 상단에 표시되는 공지 문구"></textarea>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>입금 계좌</h3>
+              <div class="settings-grid">
+                <div class="field">
+                  <label for="sBankName">은행</label>
+                  <input type="text" id="sBankName" maxlength="40" placeholder="예: 카카오뱅크" />
+                </div>
+                <div class="field">
+                  <label for="sBankHolder">예금주</label>
+                  <input type="text" id="sBankHolder" maxlength="40" placeholder="예: 홍길동" />
+                </div>
+                <div class="field settings-full">
+                  <label for="sBankAccount">계좌번호</label>
+                  <input type="text" id="sBankAccount" maxlength="60" placeholder="숫자만 또는 하이픈 포함" inputmode="numeric" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>진행 상태</h3>
+              <label class="switch-row" for="sOpen">
+                <input type="checkbox" id="sOpen" />
+                <span class="switch-ui" aria-hidden="true"></span>
+                <span class="switch-text">
+                  <strong id="sOpenLabel">진행중</strong>
+                  <small id="sOpenDesc">공구 신청을 받고 있어요.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="settings-actions">
+              <button type="submit" class="btn btn-primary" id="saveSettingsBtn">설정 저장</button>
+              <button type="button" class="btn btn-ghost" id="resetSettingsBtn">되돌리기</button>
+            </div>
+            <p class="settings-foot">저장한 뒤 <a href="index.html" target="_blank" rel="noopener">공구 페이지</a>에서 바로 확인할 수 있어요.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-note">스윙 키링 공구 관리자 · <a href="index.html">공구 페이지로</a></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="common.js"></script>
+    <script src="demo.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFBF2" />
+    <title>스윙 키링 공구 · 나는 스윙댄스가 짱 조아 키링</title>
+    <meta name="description" content="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 공동구매 (6,300원 · 2+1). 선릉 타임빠·서울 다른지역 직접 수령 무료, 타지역 배송은 7만원 이상 무료배송." />
+    <meta property="og:title" content="나는 스윙댄스가 짱 조아 키링 공구 · 6,300원 2+1" />
+    <meta property="og:description" content="스윙의 설렘을 가방에 매달고 다니기. 개당 6,300원, 2+1(3개마다 1개 무료) 아크릴 키링 공구 신청 페이지" />
+    <meta property="og:image" content="assets/keyring-main.jpg" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFD866'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8E%B7%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page-buyer">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="스윙 키링 공구 처음으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+        </span>
+        <span class="brand-text">SWING KEYRING <small>공구 신청</small></span>
+      </a>
+      <a class="admin-link" href="admin.html">관리자</a>
+    </header>
+
+    <div id="previewBadge" class="preview-badge" hidden>미리보기 모드 · 이 브라우저에만 저장돼요</div>
+
+    <main class="container">
+      <div id="loadError" class="load-error" hidden>
+        <strong>공구 정보를 불러오지 못했어요.</strong>
+        <span id="loadErrorText">잠시 후 다시 시도해 주세요.</span>
+        <button type="button" class="btn btn-ghost btn-small" id="retryLoadBtn">다시 시도</button>
+      </div>
+
+      <!-- 히어로 -->
+      <section class="hero card" id="hero" aria-labelledby="heroTitle">
+        <div class="hero-main">
+          <div class="hero-photo">
+            <div class="photo-frame">
+              <img id="heroPhotoImg" src="assets/keyring-main.jpg" alt="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 단품 사진" width="800" height="1000" />
+            </div>
+          </div>
+          <div class="hero-body">
+            <div class="hero-topline">
+              <span id="heroStatus" class="status-badge is-open"><span class="status-dot" aria-hidden="true"></span><span id="heroStatusText">공구 진행중</span></span>
+              <span id="heroDday" class="dday-chip">D-10</span>
+            </div>
+            <h1 id="heroTitle">나는 스윙댄스가 짱 조아 키링 공구</h1>
+            <p class="hero-price">
+              <strong id="infoPrice">6,300원</strong><span class="hero-price-unit">/ 개</span>
+              <span id="infoPromo" class="hero-promo">2+1</span>
+            </p>
+            <p class="hero-meta" id="infoShipping">선릉 타임빠·서울 다른지역 직접 수령 무료 · 타지역 7만원↑ 무료 / 미만 +3,000원</p>
+            <p class="hero-meta">마감 <strong id="infoDeadline">12.31 (목) 23:59</strong> · 최소 <strong id="infoMin">30개</strong></p>
+            <div class="progress-block">
+              <div class="progress-head">
+                <span>신청 수량</span>
+                <strong id="progressCount">0개 <small>/ 최소 30개</small></strong>
+              </div>
+              <div class="progress-track" id="progressTrack" role="progressbar" aria-label="공구 신청 수량" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <p class="progress-note" id="progressNote">첫 신청을 기다리고 있어요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="photo-thumbs" role="group" aria-label="키링 사진 골라 보기">
+          <button type="button" class="photo-thumb is-active" data-src="assets/keyring-main.jpg" data-alt="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 단품 사진" aria-label="단품 사진 보기" aria-pressed="true">
+            <img src="assets/keyring-main.jpg" alt="" loading="lazy" />
+          </button>
+          <button type="button" class="photo-thumb" data-src="assets/keyring-two.jpg" data-alt="아크릴 키링 두 개를 나란히 놓고 찍은 사진" aria-label="두 개 사진 보기" aria-pressed="false">
+            <img src="assets/keyring-two.jpg" alt="" loading="lazy" />
+          </button>
+          <button type="button" class="photo-thumb" data-src="assets/keyring-bag.jpg" data-alt="검은색 가방에 아크릴 키링을 달아 본 모습" aria-label="가방에 달아 본 사진 보기" aria-pressed="false">
+            <img src="assets/keyring-bag.jpg" alt="" loading="lazy" />
+          </button>
+          <button type="button" class="photo-thumb" data-src="assets/keyring-art.jpg" data-alt="‘나는 스윙댄스가 짱 조아’ 키링 원본 일러스트" aria-label="원본 일러스트 보기" aria-pressed="false">
+            <img src="assets/keyring-art.jpg" alt="" loading="lazy" />
+          </button>
+        </div>
+      </section>
+
+      <div class="notice-strip" id="noticeStrip" hidden>
+        <span class="notice-label">공지</span>
+        <span class="notice-text" id="noticeText"></span>
+      </div>
+
+      <!-- 탭 -->
+      <nav class="tabs" role="tablist" aria-label="공구 메뉴">
+        <button type="button" class="tab is-active" id="tabBtnOrder" role="tab" aria-selected="true" aria-controls="panelOrder">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+          공구 신청
+        </button>
+        <button type="button" class="tab" id="tabBtnLookup" role="tab" aria-selected="false" aria-controls="panelLookup" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          내 신청 확인
+        </button>
+      </nav>
+
+      <!-- 공구 신청 -->
+      <section class="panel card" id="panelOrder" role="tabpanel" aria-labelledby="tabBtnOrder">
+        <form id="orderForm" novalidate>
+          <h2 class="sr-only">공구 신청</h2>
+
+          <div class="closed-notice" id="formClosedNotice" hidden>
+            <strong>지금은 신청을 받고 있지 않아요.</strong>
+            <span id="closedNoticeText">공구가 마감됐거나 운영자가 잠시 신청을 닫았어요.</span>
+          </div>
+
+          <fieldset class="form-fields" id="orderFieldset">
+            <legend class="sr-only">공구 신청 정보</legend>
+
+            <div class="field-row">
+              <div class="field" data-field="name">
+                <label for="nameInput">닉네임 <span class="req">필수</span></label>
+                <input id="nameInput" name="name" type="text" maxlength="30" placeholder="예: 스윙걸" autocomplete="nickname" required />
+                <p class="field-error" id="nameError" hidden></p>
+              </div>
+              <div class="field" data-field="depositorName">
+                <div class="label-row">
+                  <label for="depositorInput">입금자명 <span class="req">필수</span></label>
+                  <label class="check-mini" for="sameAsName"><input type="checkbox" id="sameAsName" /><span>동일</span></label>
+                </div>
+                <input id="depositorInput" name="depositorName" type="text" maxlength="30" placeholder="통장에 찍힐 이름" />
+                <p class="field-error" id="depositorError" hidden></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="phone">
+              <div class="label-row">
+                <label for="phoneInput">연락처 <span class="req">필수</span></label>
+                <span class="label-hint">뒷자리 4자리로 내 신청 조회</span>
+              </div>
+              <input id="phoneInput" name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" required />
+              <p class="field-error" id="phoneError" hidden></p>
+            </div>
+
+            <!-- 2+1 입금 금액 계산기 -->
+            <div class="calc-box" id="calcBox">
+              <div class="calc-head">
+                <span class="calc-title" id="qtyLabel">2+1 입금 금액 계산기</span>
+                <span class="calc-promo-badge" id="calcPromoBadge">2+1 적용중</span>
+              </div>
+              <div class="calc-qty-row">
+                <div class="stepper" role="group" aria-labelledby="qtyLabel">
+                  <button type="button" class="stepper-btn" id="qtyMinus" aria-label="수량 1개 줄이기">−</button>
+                  <input type="number" class="stepper-input" id="qtyInput" inputmode="numeric" min="1" step="1" value="1" aria-label="수량 직접 입력" />
+                  <button type="button" class="stepper-btn" id="qtyPlus" aria-label="수량 1개 늘리기">+</button>
+                  <span class="stepper-unit">개</span>
+                </div>
+                <span class="calc-max" id="qtyMaxHint">최대 20개</span>
+              </div>
+              <div class="qty-chips" id="qtyChips" role="group" aria-label="수량 빠른 선택">
+                <button type="button" class="qty-chip" data-qty="1">1개</button>
+                <button type="button" class="qty-chip" data-qty="2">2개</button>
+                <button type="button" class="qty-chip" data-qty="3">3개 <em class="promo-mini">2+1</em></button>
+                <button type="button" class="qty-chip" data-qty="5">5개</button>
+                <button type="button" class="qty-chip" data-qty="10">10개</button>
+              </div>
+              <div class="calc-lines" aria-live="polite">
+                <div class="calc-row" id="calcPaidRow">
+                  <span class="calc-row-label">결제 수량</span>
+                  <span class="calc-row-expr" id="calcPaidExpr">1개 × 6,300원</span>
+                  <strong class="calc-row-amount" id="calcPaidAmount">6,300원</strong>
+                </div>
+                <div class="calc-row is-free" id="calcFreeRow" hidden>
+                  <span class="calc-row-label"><span class="free-badge">2+1 증정</span><span id="calcFreeQtyText">1개 무료</span></span>
+                  <strong class="calc-row-amount is-free" id="calcFreeAmount">-6,300원</strong>
+                </div>
+                <div class="calc-row" id="calcShipRow">
+                  <span class="calc-row-label">배송비</span>
+                  <span class="calc-row-expr" id="calcShipExpr">직접 수령</span>
+                  <strong class="calc-row-amount" id="calcShipAmount">무료</strong>
+                </div>
+                <p class="calc-nudge is-promo" id="calcPromoNudge" hidden>1개 더 담으면 1개 무료!</p>
+                <p class="calc-nudge is-ship" id="calcShipNudge" hidden></p>
+                <div class="calc-total">
+                  <span>입금할 금액</span>
+                  <strong id="totalAmount">6,300원</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" data-field="deliveryType">
+              <span class="label-text" id="deliveryLabel">수령 방법 <span class="req">필수</span></span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="deliveryLabel">
+                <label class="choice-card is-selected" id="choiceDirect">
+                  <input type="radio" name="deliveryType" value="direct" checked />
+                  <span class="choice-body">
+                    <span class="choice-title">직접 수령 <em class="price-tag is-free">무료</em></span>
+                    <span class="choice-sub">선릉 타임빠 · 서울 다른지역</span>
+                  </span>
+                </label>
+                <label class="choice-card" id="choiceOther">
+                  <input type="radio" name="deliveryType" value="other" />
+                  <span class="choice-body">
+                    <span class="choice-title">타지역 배송 <em class="price-tag" id="shippingTag">7만원↑ 무료</em></span>
+                    <span class="choice-sub" id="shippingSub">미만 +3,000원</span>
+                  </span>
+                </label>
+              </div>
+              <div class="pickup-places" id="pickupPlacesRow" data-field="pickupPlaces" role="group" aria-label="직접 수령 장소 선택">
+                <div class="place-chips">
+                  <label class="place-chip" for="placeSeolleung"><input type="checkbox" id="placeSeolleung" value="seolleung" checked /><span>선릉 타임빠</span></label>
+                  <label class="place-chip" for="placeSeoul"><input type="checkbox" id="placeSeoul" value="seoul" /><span>서울 다른지역</span></label>
+                </div>
+                <p class="pickup-info" id="pickupInfoText">선릉 타임빠 · 서울 다른지역 직접 수령 (시간은 마감 후 공지)</p>
+                <p class="field-error" id="pickupError" hidden></p>
+              </div>
+            </div>
+
+            <div class="field" id="addressField" data-field="address" hidden>
+              <label for="addressInput">받을 주소 <span class="req">필수</span></label>
+              <input id="addressInput" name="address" type="text" maxlength="200" placeholder="도로명 주소 + 상세 주소" autocomplete="street-address" />
+              <p class="field-error" id="addressError" hidden></p>
+            </div>
+
+            <div class="field" data-field="memo">
+              <label for="memoInput">메모 <span class="opt">선택</span></label>
+              <input id="memoInput" name="memo" type="text" maxlength="200" placeholder="예: 강습 끝나고 받을게요" />
+              <p class="field-error" id="memoError" hidden></p>
+            </div>
+
+            <div class="consent-box" data-field="privacyAgreed">
+              <label class="check-line">
+                <input type="checkbox" id="privacyCheck" />
+                <span>개인정보 수집·이용에 동의해요 <span class="req">필수</span></span>
+              </label>
+              <p class="consent-detail">닉네임·연락처·(배송 시) 주소는 확인·발송용으로만 쓰고 공구가 끝나면 파기해요.</p>
+              <p class="field-error" id="privacyError" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+              <span class="btn-label" id="submitLabel">신청하기</span>
+              <span class="btn-amount" id="submitAmount">6,300원</span>
+            </button>
+          </fieldset>
+        </form>
+
+        <!-- 신청 완료 화면 -->
+        <div class="complete" id="orderComplete" hidden>
+          <div class="complete-head">
+            <div class="complete-stamp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11" /></svg>
+            </div>
+            <p class="eyebrow">신청 완료</p>
+            <h2>신청이 접수됐어요!</h2>
+            <p class="complete-sub">아래 입금 정보를 확인해 주세요. 신청번호는 조회할 때 필요해요.</p>
+          </div>
+
+          <div class="code-box">
+            <div class="code-text">
+              <span class="code-label">신청번호</span>
+              <strong id="completeCode">SW-0000</strong>
+            </div>
+            <button type="button" class="btn-copy" id="copyCodeBtn">복사</button>
+          </div>
+
+          <dl class="summary-list" id="completeSummary"></dl>
+
+          <div class="bank-box" id="bankBox">
+            <div class="bank-head">
+              <span>입금할 금액</span>
+              <strong id="completeAmount">6,300원</strong>
+            </div>
+            <dl class="bank-list">
+              <div class="bank-row"><dt>은행</dt><dd id="bankName">-</dd></div>
+              <div class="bank-row"><dt>계좌번호</dt><dd id="bankAccount">-</dd></div>
+              <div class="bank-row"><dt>예금주</dt><dd id="bankHolder">-</dd></div>
+              <div class="bank-row"><dt>입금자명</dt><dd id="bankDepositor">-</dd></div>
+            </dl>
+            <button type="button" class="btn btn-sky btn-block" id="copyAccountBtn">계좌번호 복사</button>
+            <p class="bank-hint">위 금액을 계좌로 입금해 주세요. 입금이 확인되면 상태가 ‘입금 확인’으로 바뀌어요.</p>
+          </div>
+
+          <div class="complete-actions">
+            <button type="button" class="btn btn-primary" id="goLookupBtn">내 신청 확인하기</button>
+            <button type="button" class="btn btn-ghost" id="newOrderBtn">한 번 더 신청하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 내 신청 확인 -->
+      <section class="panel card" id="panelLookup" role="tabpanel" aria-labelledby="tabBtnLookup" hidden>
+        <div class="panel-head">
+          <h2>내 신청 확인</h2>
+          <p>닉네임과 연락처 뒷자리 4자리로 확인해요.</p>
+        </div>
+
+        <form id="lookupForm" novalidate>
+          <div class="lookup-grid">
+            <div class="field" data-field="lookupName">
+              <label for="lookupName">닉네임</label>
+              <input id="lookupName" type="text" maxlength="30" placeholder="예: 스윙걸" autocomplete="off" />
+            </div>
+            <div class="field" data-field="lookupLast4">
+              <label for="lookupLast4">연락처 뒷자리 4자리</label>
+              <input id="lookupLast4" type="text" inputmode="numeric" maxlength="4" placeholder="예: 4821" autocomplete="off" />
+            </div>
+          </div>
+          <p class="field-error lookup-error" id="lookupError" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" id="lookupBtn">
+            <span id="lookupBtnLabel">신청 내역 조회</span>
+          </button>
+        </form>
+
+        <div class="lookup-result" id="lookupResult" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>문의</strong> 운영자에게 아는 길로 연락 주세요.</p>
+      <p class="footer-note">스윙 키링 공구 신청 페이지 · <a href="admin.html">관리자</a></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="common.js"></script>
+    <script src="demo.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

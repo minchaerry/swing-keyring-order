@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Dependencies / local build & deploy cache
+node_modules/
+.wrangler/
+
+# Local preview screenshots (not part of the public repo)
+previews/
