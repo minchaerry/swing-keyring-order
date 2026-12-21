@@ -26,7 +26,7 @@
     [
       'previewBadge', 'loadError', 'loadErrorText', 'retryLoadBtn',
       'heroStatus', 'heroStatusText', 'heroDday', 'heroTitle', 'heroPhotoImg',
-      'infoPrice', 'infoPromo', 'infoShipping', 'infoDeadline', 'infoMin',
+      'infoPrice', 'infoPromo', 'infoShipping', 'infoPeriod', 'infoDeadline', 'infoMin',
       'progressTrack', 'progressFill', 'progressCount', 'progressNote',
       'noticeStrip', 'noticeText',
       'tabBtnOrder', 'tabBtnLookup', 'panelOrder', 'panelLookup',
@@ -177,6 +177,7 @@
     els.calcPromoBadge.classList.toggle('is-off', !promoOn);
 
     els.infoShipping.textContent = heroShippingText(config);
+    els.infoPeriod.textContent = C.formatPeriod(config.deadline);
     els.infoDeadline.textContent = C.formatDeadlineShort(config.deadline);
     els.infoMin.textContent = config.minQty > 0 ? config.minQty.toLocaleString('ko-KR') + '개' : '제한 없음';
 

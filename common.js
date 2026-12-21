@@ -32,6 +32,10 @@
   };
   var PICKUP_PLACE_ORDER = ['seolleung', 'seoul'];
 
+  // 공구 일정 (계약서 제1조: 2026년 12월 23일부터 1월 6일까지 15일간)
+  var PERIOD_START = '2026-12-23T00:00:00+09:00';
+  var DEFAULT_DEADLINE = '2027-01-06T23:59:00+09:00';
+
   function isLocal() {
     return (
       location.protocol === 'file:' ||
@@ -103,13 +107,26 @@
     return p.month + '월 ' + p.day + '일 (' + p.weekday + ') ' + p.hour + ':' + p.minute;
   }
 
-  // "12.31 (목) 23:59"
+  // "12.31 (목) 23:59" / "1.6 (수) 23:59"
   function formatDeadlineShort(iso) {
     var ms = toMs(iso);
     if (ms === null) return '일정 미정';
     var p = kstParts(ms);
-    var dd = p.day < 10 ? '0' + p.day : String(p.day);
-    return p.month + '.' + dd + ' (' + p.weekday + ') ' + p.hour + ':' + p.minute;
+    return p.month + '.' + p.day + ' (' + p.weekday + ') ' + p.hour + ':' + p.minute;
+  }
+
+  // "12.23(수) ~ 1.6(수) · 15일간" (시작일 ~ 마감일, 양 끝 날 포함)
+  function formatPeriod(deadlineIso, startIso) {
+    var endMs = toMs(deadlineIso);
+    var startMs = toMs(startIso || PERIOD_START);
+    if (endMs === null || startMs === null) return '일정 미정';
+    var s = kstParts(startMs);
+    var e = kstParts(endMs);
+    var days = Math.round((Date.UTC(e.year, e.month - 1, e.day) - Date.UTC(s.year, s.month - 1, s.day)) / 86400000) + 1;
+    if (days < 1) return '일정 미정';
+    var startLabel = s.month + '.' + s.day + (s.weekday ? '(' + s.weekday + ')' : '');
+    var endLabel = e.month + '.' + e.day + (e.weekday ? '(' + e.weekday + ')' : '');
+    return startLabel + ' ~ ' + endLabel + ' · ' + days + '일간';
   }
 
   // "12.20 14:02" (withYear: "2026.12.20 14:02")
@@ -355,8 +372,11 @@
     escapeHtml: escapeHtml,
     won: won,
     formatPhone: formatPhone,
+    PERIOD_START: PERIOD_START,
+    DEFAULT_DEADLINE: DEFAULT_DEADLINE,
     formatDeadline: formatDeadline,
     formatDeadlineShort: formatDeadlineShort,
+    formatPeriod: formatPeriod,
     formatDateTime: formatDateTime,
     formatDateOnly: formatDateOnly,
     isPastDeadline: isPastDeadline,

@@ -146,7 +146,7 @@ Pages 프로젝트 → **Settings → Variables and Secrets → Add**:
 | `promo_buy_2_get_1` | true | **2+1 적용** (3개마다 1개 무료). false면 증정 없음 |
 | `shipping_fee` | 3000 | 타지역 배송 기본 배송비(원). 직접 수령은 항상 0원 |
 | `free_shipping_threshold` | 70000 | 타지역 배송 무료배송 기준 (할인 후 상품 금액 이상이면 무료) |
-| `deadline` | 2026-12-31T23:59:00+09:00 | 신청 마감 (한국 시간) |
+| `deadline` | 2027-01-06T23:59:00+09:00 | 신청 마감 (한국 시간). 공구 진행 기간은 2026-12-23 ~ 2027-01-06 (15일간) |
 | `minQty` | 30 | 최소 수량 (진행률 바 기준) |
 | `maxPerPerson` | 20 | 1인 최대 수량 |
 | `bankName` / `bankAccount` / `bankHolder` | (빈 값) | 입금 계좌 — 처음엔 비어 있고, **관리자 설정에서 입력**하면 신청 완료 화면에 표시됩니다. |

@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS = {
   promo_buy_2_get_1: true,
   shipping_fee: 3000,
   free_shipping_threshold: 70000,
-  deadline: '2026-12-31T23:59:00+09:00',
+  deadline: '2027-01-06T23:59:00+09:00',
   minQty: 30,
   maxPerPerson: 20,
   bankName: '',
