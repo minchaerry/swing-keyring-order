@@ -35,7 +35,7 @@
       'phoneInput', 'phoneError',
       'qtyMinus', 'qtyPlus', 'qtyInput', 'qtyChips', 'qtyMaxHint',
       'calcPromoBadge', 'calcPaidExpr', 'calcPaidAmount', 'calcFreeRow', 'calcFreeQtyText', 'calcFreeAmount',
-      'calcShipExpr', 'calcShipAmount', 'calcPromoNudge', 'calcShipNudge', 'totalAmount',
+      'calcShipExpr', 'calcShipAmount', 'calcPromoNudge', 'calcPromoNudgeSolo', 'calcShipNudge', 'totalAmount',
       'choiceDirect', 'choiceOther', 'shippingTag', 'shippingSub',
       'pickupPlacesRow', 'placeSeolleung', 'placeSeoul', 'pickupInfoText', 'pickupError',
       'addressField', 'addressInput', 'addressError',
@@ -319,12 +319,21 @@
       els.calcShipAmount.textContent = '무료';
     }
 
-    // 2+1 넛지: 1개 더 담으면 무료
-    if (a.promoApplied && qty % 3 === 2 && qty + 1 <= max) {
-      els.calcPromoNudge.hidden = false;
+    // 2+1 넛지: 1개 더 담으면 무료 — 배송비가 아니라 2+1 영역에 붙여 표시
+    // · 증정이 이미 생긴 수량(5개·8개…): 2+1 증정 행 안에 인라인 칩
+    // · 아직 2+1 전인 수량(2개): 결제 수량 바로 아래(배송비 위) 칩
+    var promoNext = a.promoApplied && qty % 3 === 2 && qty + 1 <= max;
+    if (promoNext && a.freeQty > 0) {
       els.calcPromoNudge.textContent = '1개 더 담으면 1개 무료!';
+      els.calcPromoNudge.hidden = false;
+      els.calcPromoNudgeSolo.hidden = true;
+    } else if (promoNext) {
+      els.calcPromoNudgeSolo.textContent = '1개 더 담으면 1개 무료!';
+      els.calcPromoNudgeSolo.hidden = false;
+      els.calcPromoNudge.hidden = true;
     } else {
       els.calcPromoNudge.hidden = true;
+      els.calcPromoNudgeSolo.hidden = true;
     }
 
     // 무료배송 넛지

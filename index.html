@@ -8,10 +8,10 @@
     <meta name="description" content="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 공동구매 (6,300원 · 2+1). 선릉 타임빠·서울 다른지역 직접 수령 무료, 타지역 배송은 7만원 이상 무료배송." />
     <meta property="og:title" content="나는 스윙댄스가 짱 조아 키링 공구 · 6,300원 2+1" />
     <meta property="og:description" content="스윙의 설렘을 가방에 매달고 다니기. 개당 6,300원, 2+1(3개마다 1개 무료) 아크릴 키링 공구 신청 페이지" />
-    <meta property="og:image" content="https://swing-keyring-order.pages.dev/assets/keyring-main.jpg" />
+    <meta property="og:image" content="https://swing-keyring-order.pages.dev/assets/keyring-art.jpg" />
     <meta property="og:url" content="https://swing-keyring-order.pages.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://swing-keyring-order.pages.dev/assets/keyring-main.jpg" />
+    <meta name="twitter:image" content="https://swing-keyring-order.pages.dev/assets/keyring-art.jpg" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFD866'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8E%B7%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -40,7 +40,7 @@
         <div class="hero-main">
           <div class="hero-photo">
             <div class="photo-frame">
-              <img id="heroPhotoImg" src="assets/keyring-main.jpg" alt="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 단품 사진" width="800" height="1000" />
+              <img id="heroPhotoImg" src="assets/keyring-art.jpg" alt="‘나는 스윙댄스가 짱 조아’ 키링 원본 일러스트" width="916" height="1182" />
             </div>
           </div>
           <div class="hero-body">
@@ -68,7 +68,10 @@
           </div>
         </div>
         <div class="photo-thumbs" role="group" aria-label="키링 사진 골라 보기">
-          <button type="button" class="photo-thumb is-active" data-src="assets/keyring-main.jpg" data-alt="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 단품 사진" aria-label="단품 사진 보기" aria-pressed="true">
+          <button type="button" class="photo-thumb is-active" data-src="assets/keyring-art.jpg" data-alt="‘나는 스윙댄스가 짱 조아’ 키링 원본 일러스트" aria-label="원본 일러스트 보기" aria-pressed="true">
+            <img src="assets/keyring-art.jpg" alt="" loading="lazy" />
+          </button>
+          <button type="button" class="photo-thumb" data-src="assets/keyring-main.jpg" data-alt="‘나는 스윙댄스가 짱 조아’ 아크릴 키링 단품 사진" aria-label="단품 사진 보기" aria-pressed="false">
             <img src="assets/keyring-main.jpg" alt="" loading="lazy" />
           </button>
           <button type="button" class="photo-thumb" data-src="assets/keyring-two.jpg" data-alt="아크릴 키링 두 개를 나란히 놓고 찍은 사진" aria-label="두 개 사진 보기" aria-pressed="false">
@@ -76,9 +79,6 @@
           </button>
           <button type="button" class="photo-thumb" data-src="assets/keyring-bag.jpg" data-alt="검은색 가방에 아크릴 키링을 달아 본 모습" aria-label="가방에 달아 본 사진 보기" aria-pressed="false">
             <img src="assets/keyring-bag.jpg" alt="" loading="lazy" />
-          </button>
-          <button type="button" class="photo-thumb" data-src="assets/keyring-art.jpg" data-alt="‘나는 스윙댄스가 짱 조아’ 키링 원본 일러스트" aria-label="원본 일러스트 보기" aria-pressed="false">
-            <img src="assets/keyring-art.jpg" alt="" loading="lazy" />
           </button>
         </div>
       </section>
@@ -157,8 +157,9 @@
                 <button type="button" class="qty-chip" data-qty="1">1개</button>
                 <button type="button" class="qty-chip" data-qty="2">2개</button>
                 <button type="button" class="qty-chip" data-qty="3">3개 <em class="promo-mini">2+1</em></button>
-                <button type="button" class="qty-chip" data-qty="5">5개</button>
-                <button type="button" class="qty-chip" data-qty="10">10개</button>
+                <button type="button" class="qty-chip" data-qty="6">6개 <em class="promo-mini">2+1</em></button>
+                <button type="button" class="qty-chip" data-qty="9">9개 <em class="promo-mini">2+1</em></button>
+                <button type="button" class="qty-chip" data-qty="12">12개 <em class="promo-mini">2+1</em></button>
               </div>
               <div class="calc-lines" aria-live="polite">
                 <div class="calc-row" id="calcPaidRow">
@@ -166,8 +167,9 @@
                   <span class="calc-row-expr" id="calcPaidExpr">1개 × 6,300원</span>
                   <strong class="calc-row-amount" id="calcPaidAmount">6,300원</strong>
                 </div>
+                <p class="calc-nudge is-promo is-solo" id="calcPromoNudgeSolo" hidden>1개 더 담으면 1개 무료!</p>
                 <div class="calc-row is-free" id="calcFreeRow" hidden>
-                  <span class="calc-row-label"><span class="free-badge">2+1 증정</span><span id="calcFreeQtyText">1개 무료</span></span>
+                  <span class="calc-row-label"><span class="free-badge">2+1 증정</span><span id="calcFreeQtyText">1개 무료</span><span class="calc-nudge is-promo is-inline" id="calcPromoNudge" hidden>1개 더 담으면 1개 무료!</span></span>
                   <strong class="calc-row-amount is-free" id="calcFreeAmount">-6,300원</strong>
                 </div>
                 <div class="calc-row" id="calcShipRow">
@@ -175,7 +177,6 @@
                   <span class="calc-row-expr" id="calcShipExpr">직접 수령</span>
                   <strong class="calc-row-amount" id="calcShipAmount">무료</strong>
                 </div>
-                <p class="calc-nudge is-promo" id="calcPromoNudge" hidden>1개 더 담으면 1개 무료!</p>
                 <p class="calc-nudge is-ship" id="calcShipNudge" hidden></p>
                 <div class="calc-total">
                   <span>입금할 금액</span>
