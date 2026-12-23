@@ -737,8 +737,23 @@
         ? D.lookup(name, last4)
         : apiFetch('/api/lookup', { method: 'POST', body: { name: name, phoneLast4: last4 } });
 
-    request
-      .then(function (res) {
+    // 설정(입금 계좌 포함)은 비공개 D1에서만 가져옵니다. 아직 못 불러왔으면 조회와 함께 다시 시도해요.
+    var configReady = state.config
+      ? Promise.resolve(state.config)
+      : fetchConfig()
+          .then(function (config) {
+            state.config = config;
+            renderConfig();
+            updateTotals(false);
+            return config;
+          })
+          .catch(function () {
+            return null;
+          });
+
+    Promise.all([request, configReady])
+      .then(function (results) {
+        var res = results[0];
         renderLookupResults(name, res.orders || []);
       })
       .catch(function (err) {
@@ -768,6 +783,40 @@
     if (Number(order.shippingFee) > 0) parts.push('배송비 ' + C.won(order.shippingFee));
     else if (order.deliveryType === 'other') parts.push('배송비 무료');
     return parts.join(' · ');
+  }
+
+  // 입금 대기 주문 카드에만 표시하는 입금 계좌 박스 (계좌 정보는 /api/config → D1 settings)
+  function orderBankHtml(order) {
+    if (order.status !== 'pending') return '';
+    var config = state.config || {};
+    var bankName = String(config.bankName || '').trim();
+    var bankAccount = String(config.bankAccount || '').trim();
+    var bankHolder = String(config.bankHolder || '').trim();
+    if (!bankAccount) return '';
+
+    var depositor = order.depositorName || order.name || '';
+    return (
+      '<div class="order-bank">' +
+      '<div class="order-bank-head">' +
+      '<span>입금 계좌</span>' +
+      '<button type="button" class="btn-copy order-bank-copy" data-copy-account="' +
+      C.escapeHtml(bankAccount) +
+      '">복사</button>' +
+      '</div>' +
+      '<div class="order-bank-line">' +
+      (bankName ? '<span class="order-bank-name">' + C.escapeHtml(bankName) + '</span>' : '') +
+      '<strong class="order-bank-account">' +
+      C.escapeHtml(bankAccount) +
+      '</strong>' +
+      (bankHolder ? '<span class="order-bank-holder">예금주 ' + C.escapeHtml(bankHolder) + '</span>' : '') +
+      '</div>' +
+      '<p class="order-bank-amount">입금 금액 <strong>' +
+      C.escapeHtml(C.won(order.totalAmount)) +
+      '</strong>' +
+      (depositor ? ' · 입금자명 <span class="order-bank-depositor">' + C.escapeHtml(depositor) + '</span>' : '') +
+      '</p>' +
+      '</div>'
+    );
   }
 
   function renderLookupResults(name, orders) {
@@ -822,6 +871,7 @@
         '<p class="order-calc">' +
         C.escapeHtml(orderCalcText(order)) +
         '</p>' +
+        orderBankHtml(order) +
         (order.memo ? '<p class="order-memo">메모 · ' + C.escapeHtml(order.memo) + '</p>' : '') +
         '<p class="order-help">' +
         C.escapeHtml(meta.hint) +
@@ -962,6 +1012,35 @@
     });
     els.lookupName.addEventListener('input', clearLookupError);
     els.lookupForm.addEventListener('submit', lookupRun);
+
+    // 조회 결과 카드의 '복사' 버튼 (이벤트 위임)
+    els.lookupResult.addEventListener('click', function (event) {
+      var target = event.target;
+      while (target && target !== els.lookupResult && !(target.getAttribute && target.getAttribute('data-copy-account'))) {
+        target = target.parentNode;
+      }
+      if (!target || target === els.lookupResult) return;
+      var account = target.getAttribute('data-copy-account') || '';
+      if (!account) return;
+      C.copyText(account).then(function (ok) {
+        if (!ok) {
+          C.toast('복사가 안 됐어요. 계좌번호를 길게 눌러 복사해 주세요.');
+          return;
+        }
+        C.toast('계좌번호를 복사했어요: ' + account);
+        if (target.classList) {
+          var label = target.textContent;
+          target.textContent = '복사됨!';
+          target.classList.add('is-copied');
+          setTimeout(function () {
+            if (target.isConnected) {
+              target.textContent = label;
+              target.classList.remove('is-copied');
+            }
+          }, 1600);
+        }
+      });
+    });
 
     els.copyCodeBtn.addEventListener('click', function () {
       var code = els.completeCode.textContent;
